@@ -1,0 +1,19 @@
+# Node modules
+node_modules/
+
+# Google API credentials
+credentials.json
+token.json
+
+# MCP config
+.claude/mcp.json
+
+# Config directories
+.config/
+
+# Environment variables
+.env
+
+# Logs
+*.log
+npm-debug.log*
