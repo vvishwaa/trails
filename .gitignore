@@ -11,8 +11,13 @@ token.json
 # Config directories
 .config/
 
+# Next.js
+.next/
+out/
+
 # Environment variables
 .env
+.env.local
 
 # Logs
 *.log
