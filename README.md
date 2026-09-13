@@ -1,13 +1,22 @@
 # GTM Dashboard
 
 A Next.js dashboard that connects to Attio, Pylon, Linear, and Asana and shows,
-per integration, whether it's configured, whether the connection succeeds,
-and a small sample of live data.
+per integration, whether it's configured, whether the connection succeeds, one
+or two simple count metrics, and a small sample of live data.
 
-This first pass wires up the integrations and proves data flows end-to-end.
-It's intentionally barebones — no unified pipeline/metrics view yet — so the
-next step is deciding what each card should actually surface (deal stages,
-ticket SLAs, cycle burndown, project status, etc.) once real data is visible.
+Current sample metrics (placeholders, not the final GTM metrics):
+
+| Service | Metric(s) |
+| --- | --- |
+| Attio | Companies (first 50 records) |
+| Pylon | Open issues / total fetched (first 50) |
+| Linear | Open issues / total fetched (first 50, open = not completed/canceled) |
+| Asana | Workspace count, your open tasks in the first workspace |
+
+These are intentionally simple counts over a single page of data, not real
+GTM metrics — the next step is deciding what each card should actually
+surface (deal stages, ticket SLAs, cycle burndown, project status, etc.)
+once real data is visible.
 
 ## Setup
 
@@ -30,8 +39,8 @@ go through the same aggregator (`app/api/status/route.js`).
 | Asana | `ASANA_ACCESS_TOKEN` | `Authorization: Bearer <token>` | My Settings → Apps → Manage Developer Apps → Personal Access Tokens |
 
 Each `lib/integrations/<service>.js` file exports a single `get*Status()`
-function that returns `{ name, configured, connected, error?, sample? }`. Add
-a new integration by following the same shape and registering it in
+function that returns `{ name, configured, connected, error?, metrics?, sample? }`.
+Add a new integration by following the same shape and registering it in
 `lib/integrations/index.js`.
 
 ## Known limitation

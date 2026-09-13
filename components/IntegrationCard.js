@@ -25,6 +25,17 @@ export default function IntegrationCard({ status }) {
 
       {status.configured && status.error && <p className="card-error">{status.error}</p>}
 
+      {status.connected && status.metrics?.length > 0 && (
+        <div className="metric-row">
+          {status.metrics.map((metric) => (
+            <div className="metric-tile" key={metric.label}>
+              <span className="metric-value">{metric.value}</span>
+              <span className="metric-label">{metric.label}</span>
+            </div>
+          ))}
+        </div>
+      )}
+
       {status.connected && (
         <ul className="card-sample">
           {status.sample?.length ? (
